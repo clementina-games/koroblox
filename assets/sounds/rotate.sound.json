@@ -1,0 +1,1 @@
+{"format":"clementina-sound","version":2,"id":"sound:rotate","name":"Rotate","attack":0,"decay":2,"sustain":14,"release":2,"pan":0,"frames":[{"freq":11200,"volume":120,"pulse":96,"wave":64,"gate":true},{"freq":15040,"volume":120,"pulse":96,"wave":64,"gate":true},{"freq":20000,"volume":100,"pulse":96,"wave":64,"gate":false}]}

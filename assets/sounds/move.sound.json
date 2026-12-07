@@ -1,0 +1,1 @@
+{"format":"clementina-sound","version":2,"id":"sound:move","name":"Move","attack":0,"decay":2,"sustain":14,"release":2,"pan":0,"frames":[{"freq":22400,"volume":90,"pulse":64,"wave":64,"gate":true},{"freq":22400,"volume":60,"pulse":64,"wave":64,"gate":false}]}

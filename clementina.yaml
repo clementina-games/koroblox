@@ -1,0 +1,103 @@
+format: clementina-project
+version: 1
+name: KOROBLOX
+target:
+  machine: clementina-6502
+assets:
+  palettes:
+    - assets/palettes/ui.palette.json
+    - assets/palettes/cyan.palette.json
+    - assets/palettes/yellow.palette.json
+    - assets/palettes/purple.palette.json
+    - assets/palettes/green.palette.json
+    - assets/palettes/red.palette.json
+    - assets/palettes/blue.palette.json
+    - assets/palettes/orange.palette.json
+    - assets/palettes/gray.palette.json
+    - assets/palettes/label.palette.json
+    - assets/palettes/flash.palette.json
+    - assets/palettes/hidden.palette.json
+    - assets/palettes/shadow.palette.json
+    - assets/palettes/dim.palette.json
+    - assets/palettes/gold.palette.json
+    - assets/palettes/pink.palette.json
+  paletteConfigs:
+    - assets/palette-configs/main.palette-config.json
+  tilesets:
+    - assets/tilesets/game.tileset.json
+  backgrounds:
+    - assets/backgrounds/title.background.json
+    - assets/backgrounds/game.background.json
+  overlays: []
+  shapes: []
+  animations: []
+  instruments:
+    - assets/instruments/lead.instrument.json
+    - assets/instruments/lead2.instrument.json
+    - assets/instruments/chord.instrument.json
+    - assets/instruments/bass.instrument.json
+    - assets/instruments/organ.instrument.json
+    - assets/instruments/organ_top.instrument.json
+    - assets/instruments/organ_bass.instrument.json
+  sounds:
+    - assets/sounds/move.sound.json
+    - assets/sounds/rotate.sound.json
+    - assets/sounds/lock.sound.json
+    - assets/sounds/drop.sound.json
+    - assets/sounds/clear.sound.json
+    - assets/sounds/quad.sound.json
+    - assets/sounds/level.sound.json
+    - assets/sounds/start.sound.json
+    - assets/sounds/pause.sound.json
+  songs:
+    - assets/songs/korobeiniki.song.json
+    - assets/songs/korofast.song.json
+    - assets/songs/prelude.song.json
+    - assets/songs/gameover.song.json
+build:
+  outputDirectory: build
+  assembly:
+    sources:
+      - src/main.s
+    linkerConfig: link.cfg
+    outputName: koroblox
+    loadAddress: 0x1800
+    entrySymbol: game_start
+    includeDirectories:
+      - src
+  assets:
+    folder: ASSETS
+    slots:
+      - {name: title, mia: 0x14000, size: 0x800}
+      - {name: screen, mia: 0x14800, size: 0x800}
+      - {name: music1, mia: 0x15000, size: 0x2000}
+      - {name: music2, mia: 0x17000, size: 0x2000}
+      - {name: music3, mia: 0x19000, size: 0x2000}
+      - {name: music4, mia: 0x1B000, size: 0x1000}
+      - {name: sfx1, mia: 0x1C000, size: 0x400}
+      - {name: sfx2, mia: 0x1C400, size: 0x400}
+      - {name: sfx3, mia: 0x1C800, size: 0x400}
+      - {name: sfx4, mia: 0x1CC00, size: 0x400}
+      - {name: sfx5, mia: 0x1D000, size: 0x400}
+      - {name: sfx6, mia: 0x1D400, size: 0x400}
+      - {name: sfx7, mia: 0x1D800, size: 0x400}
+      - {name: sfx8, mia: 0x1DC00, size: 0x400}
+      - {name: sfx9, mia: 0x1E000, size: 0x400}
+    include:
+      - {kind: paletteConfig, id: palette-config:main, slot: palettes}
+      - {kind: tileset, id: tileset:game, slot: chr2}
+      - {kind: background, id: background:title, slot: title}
+      - {kind: background, id: background:game, slot: screen}
+      - {kind: song, id: song:korobeiniki, slot: music1}
+      - {kind: song, id: song:korofast, slot: music2}
+      - {kind: song, id: song:prelude, slot: music3}
+      - {kind: song, id: song:gameover, slot: music4}
+      - {kind: sound, id: sound:move, slot: sfx1}
+      - {kind: sound, id: sound:rotate, slot: sfx2}
+      - {kind: sound, id: sound:lock, slot: sfx3}
+      - {kind: sound, id: sound:drop, slot: sfx4}
+      - {kind: sound, id: sound:clear, slot: sfx5}
+      - {kind: sound, id: sound:quad, slot: sfx6}
+      - {kind: sound, id: sound:level, slot: sfx7}
+      - {kind: sound, id: sound:start, slot: sfx8}
+      - {kind: sound, id: sound:pause, slot: sfx9}
