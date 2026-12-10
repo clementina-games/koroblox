@@ -147,7 +147,12 @@ for m in range(16):
     put(T_MINI + m, f)
 
 # font: ASCII 32-95 from the console glyphs, three-tone gradient + shadow
-video = json.load(open(os.path.join(os.environ.get("CLEMENTINA_SDK", "/home/user/clementina-sdk"), "specs/video.json")))
+# The SDK checkout: CLEMENTINA_SDK, else a clementina-sdk beside this repo or beside its folder.
+repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sdk = os.environ.get("CLEMENTINA_SDK") or next(
+    (d for d in (os.path.join(repo, "..", "clementina-sdk"), os.path.join(repo, "..", "..", "clementina-sdk"))
+     if os.path.isdir(d)), os.path.join(repo, "..", "clementina-sdk"))
+video = json.load(open(os.path.join(sdk, "specs/video.json")))
 glyphs = video["chr"]["default"]["glyphs"]
 GRAD = [5, 5, 5, 6, 6, 7, 7, 7]
 for code in range(32, 96):

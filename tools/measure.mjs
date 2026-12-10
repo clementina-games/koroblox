@@ -1,8 +1,13 @@
 // Measures CPU cycles of game work per frame (from WaitTick's return to the
 // next frame_wait), while a script presses keys. Prints max and average.
-import {readFileSync} from 'node:fs';
-import {join, resolve} from 'node:path';
-const sdk = '/home/user/clementina-sdk';
+import {existsSync, readFileSync} from 'node:fs';
+import {dirname, join, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+// The SDK checkout: CLEMENTINA_SDK, else a clementina-sdk beside this repo or beside its folder.
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const sdk = process.env.CLEMENTINA_SDK
+  ?? [resolve(repo, '../clementina-sdk'), resolve(repo, '../../clementina-sdk')].find(d => existsSync(d))
+  ?? resolve(repo, '../clementina-sdk');
 const {startEmulatorProcess} = await import(join(sdk, 'packages/emulator-client/dist/node.js'));
 const labels = {};
 for (const line of readFileSync('build/koroblox.lbl', 'utf8').split('\n')) {

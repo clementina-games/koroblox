@@ -6,10 +6,15 @@
 //   node tools/bot.mjs <outdir> [pieces] [startLevel] [mode]
 //   mode: "good" (plays well), "bad" (stacks up to reach game over)
 import {spawnSync} from 'node:child_process';
-import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
-import {join, resolve} from 'node:path';
+import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {dirname, join, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 
-const sdk = process.env.CLEMENTINA_SDK ?? '/home/user/clementina-sdk';
+// The SDK checkout: CLEMENTINA_SDK, else a clementina-sdk beside this repo or beside its folder.
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const sdk = process.env.CLEMENTINA_SDK
+  ?? [resolve(repo, '../clementina-sdk'), resolve(repo, '../../clementina-sdk')].find(d => existsSync(d))
+  ?? resolve(repo, '../clementina-sdk');
 const {startEmulatorProcess} = await import(join(sdk, 'packages/emulator-client/dist/node.js'));
 const bin = join(process.env.HOME, '.clementina/bin');
 const [outDir = 'shots', piecesArg = '40', levelArg = '0', mode = 'good'] = process.argv.slice(2);
